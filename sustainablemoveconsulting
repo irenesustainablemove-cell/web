@@ -1,0 +1,181 @@
+"use client";
+import { motion } from "framer-motion";
+import { useState } from "react";
+
+export default function Home() {
+  const [lang, setLang] = useState("en");
+
+  const t = {
+    en: {
+      heroTitle: "Helping organizations move forward in their sustainability journey.",
+      heroSubtitle:
+        "Independent consultancy supporting organizations in ESG strategy, reporting, and climate action.",
+      expertiseTitle: "Our Expertise",
+      expertise: [
+        {
+          title: "Responsible value chain & due diligence",
+          text: "SEdex, social audits, responsible sourcing programs.",
+        },
+        {
+          title: "Sustainability reporting & disclosure",
+          text: "CSRD, EcoVadis, CDP, internal ESG dashboards.",
+        },
+        {
+          title: "Climate impact & targets",
+          text: "SBTi assessment, data gap analysis, emission pathways.",
+        },
+        {
+          title: "ESG strategy & risk-based roadmap",
+          text: "Governance, KPIs, materiality.",
+        },
+        {
+          title: "Real estate & asset ESG due diligence",
+          text: "Screening, risk mapping, investment lens.",
+        },
+      ],
+      casesTitle: "Recent Projects",
+      cases: [
+        "CSRD roadmap for a European financial group.",
+        "SBTi alignment for a technology company.",
+        "Responsible sourcing framework for an industrial group.",
+      ],
+      aboutTitle: "Sustainable Move Consulting",
+      aboutText:
+        "Founded by Irene Valdelomar Zurera, an ESG and sustainability consultant with 12+ years of experience supporting organizations across Europe, MENA, and Latin America. We help companies transform sustainability ambitions into measurable, credible, and lasting impact.",
+      contactTitle: "Let’s build your next sustainable move.",
+      contactSubtitle:
+        "Available for consulting, advisory, and capacity-building projects.",
+      footer: "© 2025 Sustainable Move Consulting | EN | FR | ES",
+    },
+  };
+
+  return (
+    <main className="bg-white text-gray-900 font-inter scroll-smooth">
+      {/* NAVBAR */}
+      <nav className="flex justify-between items-center py-6 px-8 fixed w-full bg-white/90 backdrop-blur-md border-b border-gray-100 z-50">
+        <h1 className="text-xl font-bold text-[#0D6E73]">
+          Sustainable Move Consulting
+        </h1>
+        <div className="flex gap-4 text-sm">
+          {["en", "fr", "es"].map((l) => (
+            <button
+              key={l}
+              onClick={() => setLang(l)}
+              className={`uppercase ${
+                lang === l ? "text-[#0D6E73] font-semibold" : "text-gray-500"
+              }`}
+            >
+              {l}
+            </button>
+          ))}
+        </div>
+      </nav>
+
+      {/* HERO */}
+      <section className="pt-36 pb-24 text-center px-8 max-w-3xl mx-auto">
+        <motion.h2
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="text-4xl font-serif mb-6 text-gray-900"
+        >
+          {t[lang].heroTitle}
+        </motion.h2>
+        <p className="text-lg text-gray-600 mb-10">{t[lang].heroSubtitle}</p>
+        <a
+          href="#contact"
+          className="bg-[#0D6E73] text-white px-8 py-3 rounded-full font-medium hover:bg-[#004F52] transition"
+        >
+          Work with us
+        </a>
+      </section>
+
+      {/* EXPERTISE */}
+      <section className="bg-[#F5F6F7] py-20 px-8">
+        <h3 className="text-3xl font-serif text-center mb-12 text-[#0D6E73]">
+          {t[lang].expertiseTitle}
+        </h3>
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {t[lang].expertise.map((item, i) => (
+            <motion.div
+              key={i}
+              whileHover={{ y: -5 }}
+              className="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm hover:shadow-md transition"
+            >
+              <h4 className="font-semibold text-lg mb-2 text-[#0D6E73]">
+                {item.title}
+              </h4>
+              <p className="text-gray-600 text-sm">{item.text}</p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* CASE STUDIES */}
+      <section className="bg-white py-20 px-8">
+        <h3 className="text-3xl font-serif text-center mb-12 text-[#0D6E73]">
+          {t[lang].casesTitle}
+        </h3>
+        <div className="max-w-4xl mx-auto space-y-10">
+          {t[lang].cases.map((c, i) => (
+            <div key={i} className="border-l-4 border-[#0D6E73] pl-6">
+              <p className="text-gray-800 text-lg">{c}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ABOUT */}
+      <section className="bg-[#F5F6F7] py-20 px-8 text-center">
+        <h3 className="text-3xl font-serif mb-6 text-[#0D6E73]">
+          {t[lang].aboutTitle}
+        </h3>
+        <p className="max-w-3xl mx-auto text-gray-700 text-base leading-relaxed">
+          {t[lang].aboutText}
+        </p>
+      </section>
+
+      {/* CONTACT */}
+      <section id="contact" className="bg-white py-20 px-8 text-center">
+        <h3 className="text-3xl font-serif mb-4 text-[#0D6E73]">
+          {t[lang].contactTitle}
+        </h3>
+        <p className="text-gray-600 mb-10">{t[lang].contactSubtitle}</p>
+        <form className="max-w-md mx-auto flex flex-col gap-4">
+          <input
+            type="text"
+            placeholder="Name"
+            className="border border-gray-300 p-3 rounded-md focus:outline-none focus:ring-2 focus:ring-[#A9D0CC]"
+          />
+          <input
+            type="email"
+            placeholder="Email"
+            className="border border-gray-300 p-3 rounded-md focus:outline-none focus:ring-2 focus:ring-[#A9D0CC]"
+          />
+          <textarea
+            rows="4"
+            placeholder="Message"
+            className="border border-gray-300 p-3 rounded-md focus:outline-none focus:ring-2 focus:ring-[#A9D0CC]"
+          />
+          <button className="bg-[#0D6E73] text-white py-3 rounded-md hover:bg-[#004F52] transition">
+            Send Message
+          </button>
+        </form>
+        <div className="mt-6">
+          <a
+            href="https://linkedin.com/in/irenavaldelomar"
+            target="_blank"
+            className="text-[#0D6E73] font-medium hover:text-[#004F52]"
+          >
+            LinkedIn
+          </a>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="bg-[#0D6E73] text-white text-center py-6 text-sm">
+        {t[lang].footer}
+      </footer>
+    </main>
+  );
+}
